@@ -4702,7 +4702,7 @@ class BreakOff {
     return L;
   }
   toggle() { const p = $('#brk'); if (!this.on && p.hidden) return; p.hidden = !p.hidden; this.s.audio.click(); if (!p.hidden) { for (const q of ['#radio', '#chk', '#gndc', '#fuelc', '#apb']) $(q).hidden = true; this.key = ''; this.draw(); } }
-  draw() { const L = this.parts(), key = L.map(p => p[0]).join(); if (key === this.key) return; this.key = key; $('#brkL').innerHTML = L.map(p => `<button data-c="brk_${p[0]}">${p[1]}</button>`).join(''); }
+  draw() { const L = this.parts(), key = L.map(p => p[0]).join(); if (key === this.key) return; this.key = key; $('#brkL').innerHTML = L.map(p => `<button data-c="brk_${p[0]}">${p[1]}</button>`).join(''); for (const b of $('#brkL').querySelectorAll('button')) b.onclick = () => this.s.cmd(b.dataset.c); }
   hit(id) { const s = this.s; if (!this.on || s.fm.crashed) return; const p = this.parts().find(q => q[0] === id); if (p && p[2]()) $('#brk').hidden = true; }
   update(dt) {
     const s = this.s, f = s.fm, k = f.ias / (f.spec.v.ne * KT), b = $('#brkB'), p = $('#brk');
